@@ -219,7 +219,7 @@
     if (activeTab) activeTab.focus();
   }
 
-  function closeWindow() {
+  function closeWindow(restoreFocus = false) {
     if (!windowOverlay || windowOverlay.hidden) return;
     windowOverlay.hidden = true;
     document.body.classList.remove("window-open");
@@ -228,8 +228,10 @@
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
     }
 
-    if (lastTrigger && typeof lastTrigger.focus === "function") {
+    if (restoreFocus && lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();
+    } else if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
     }
   }
 
@@ -245,12 +247,12 @@
     });
   });
 
-  if (windowClose) windowClose.addEventListener("click", closeWindow);
-  if (windowHomeBtn) windowHomeBtn.addEventListener("click", closeWindow);
+  if (windowClose) windowClose.addEventListener("click", () => closeWindow(false));
+  if (windowHomeBtn) windowHomeBtn.addEventListener("click", () => closeWindow(false));
 
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
-      closeWindow();
+      closeWindow(true);
     }
   });
 

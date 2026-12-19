@@ -104,12 +104,10 @@ body.window-open {
   padding: clamp(1.1rem, 2.5vw, 1.85rem) clamp(1.15rem, 3.5vw, 2.75rem) clamp(1.5rem, 3.8vh, 2.85rem);
   display: flex;
   flex-direction: column;
-  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.window-open .landing__content {
-  opacity: 0;
-  transform: scale(0.985);
+  visibility: hidden;
   pointer-events: none;
 }
 
@@ -121,7 +119,7 @@ body.window-open .landing__content {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  animation: fadeSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .brand-logo {
@@ -162,7 +160,7 @@ body.window-open .landing__content {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  animation: fadeSlideUp 0.75s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlideUp 0.75s 0.06s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .hero__title {
@@ -200,7 +198,7 @@ body.window-open .landing__content {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.75rem, 1.4vw, 1.1rem);
-  animation: fadeSlideUp 0.85s 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlideUp 0.85s 0.14s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .glass-btn {
